@@ -1,0 +1,46 @@
+name: Release
+
+# Push a tag like v1.0.0 (matching VERSION) to publish the firmware.
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Tag matches VERSION
+        run: test "${GITHUB_REF_NAME#v}" = "$(tr -d '[:space:]' < VERSION)"
+
+      - name: Unit tests
+        run: |
+          cmake -S test -B test/build
+          cmake --build test/build -j"$(nproc)"
+          ctest --test-dir test/build --output-on-failure
+          python3 -m unittest discover -s test -p 'test_*.py'
+
+      - uses: ./.github/actions/setup-platformio
+
+      - name: Build firmware
+        run: scripts/build.sh
+        env:
+          PIN_PENV_CORE: '1'
+
+      - name: Source bundle for other CrossPoint forks
+        run: |
+          name="xteink-kindle-remote-$(cat VERSION)-source"
+          mkdir -p "dist/$name"
+          cp -R src i18n patches scripts CROSSPOINT_VERSION VERSION LICENSE README.md "dist/$name/"
+          tar -C dist -czf "dist/$name.tar.gz" "$name"
+
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            dist/*.bin
+            dist/*-source.tar.gz
+          generate_release_notes: true

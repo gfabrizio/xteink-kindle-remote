@@ -1,0 +1,50 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    name: Unit tests (C++${{ matrix.cxx }})
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [17, 20]
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build
+        run: |
+          cmake -S test -B test/build -DCMAKE_CXX_STANDARD=${{ matrix.cxx }}
+          cmake --build test/build -j"$(nproc)"
+
+      - name: Protocol, report map and button tests
+        run: ctest --test-dir test/build --output-on-failure
+
+      - name: Translation tests
+        run: python3 -m unittest discover -s test -p 'test_*.py' -v
+
+  firmware:
+    name: Firmware (CrossPoint + Kindle Remote)
+    runs-on: ubuntu-latest
+    needs: tests
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup-platformio
+
+      - name: Build firmware
+        run: scripts/build.sh
+        env:
+          PIN_PENV_CORE: '1'
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: firmware
+          path: dist/*.bin
+          if-no-files-found: error
