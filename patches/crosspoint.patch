@@ -1,0 +1,73 @@
+diff --git a/platformio.ini b/platformio.ini
+index 41c17f3..593b11c 100644
+--- a/platformio.ini
++++ b/platformio.ini
+@@ -276,8 +276,9 @@ custom_component_remove =
+ [ble_page_turner]
+ custom_sdkconfig =
+   CONFIG_BT_ENABLED=y
+-  CONFIG_BT_NIMBLE_ROLE_PERIPHERAL=n
+-  CONFIG_BT_NIMBLE_ROLE_BROADCASTER=n
++  ; Kindle Remote (xteink-kindle-remote): the Xteink also acts as a BLE keyboard.
++  CONFIG_BT_NIMBLE_ROLE_PERIPHERAL=y
++  CONFIG_BT_NIMBLE_ROLE_BROADCASTER=y
+   CONFIG_BT_NIMBLE_MAX_CONNECTIONS=1
+   CONFIG_BT_NIMBLE_MAX_BONDS=4
+   CONFIG_BT_NIMBLE_ATT_PREFERRED_MTU=23
+@@ -293,8 +294,6 @@ lib_deps =
+   h2zero/NimBLE-Arduino@2.5.1
+ build_flags =
+   -DFREEINK_CAP_BLE_HID_HOST=1
+-  -DCONFIG_BT_NIMBLE_ROLE_PERIPHERAL_DISABLED=1
+-  -DCONFIG_BT_NIMBLE_ROLE_BROADCASTER_DISABLED=1
+   ; NimBLE's host in PSRAM on boards that have it (BOARD_HAS_PSRAM).
+   -include scripts/s3_nimble_psram.h
+ 
+diff --git a/src/activities/settings/SettingsActivity.cpp b/src/activities/settings/SettingsActivity.cpp
+index a9abb2d..bc402ef 100644
+--- a/src/activities/settings/SettingsActivity.cpp
++++ b/src/activities/settings/SettingsActivity.cpp
+@@ -26,6 +26,7 @@
+ #include "KeyboardLayoutsActivity.h"
+ #include "LanguageSelectActivity.h"
+ #include "MappedInputManager.h"
++#include "kindle_remote/KindleRemoteActivity.h"
+ #include "OpdsServerListActivity.h"
+ #include "OtaUpdateActivity.h"
+ #include "SdCardFontSystem.h"
+@@ -200,6 +201,7 @@ void SettingsActivity::rebuildSettings() {
+   if (bleturner::status().compiledIn) {
+     addAction(SettingsSection::Network, StrId::STR_BT_PAGE_TURNER, SettingAction::Bluetooth);
+   }
++  addAction(SettingsSection::Network, StrId::STR_KINDLE_REMOTE, SettingAction::KindleRemote);
+   addAction(SettingsSection::Network, StrId::STR_KOREADER_SYNC, SettingAction::KOReaderSync);
+   addAction(SettingsSection::Network, StrId::STR_OPDS_SERVERS, SettingAction::OPDSBrowser);
+   addAction(SettingsSection::Network, StrId::STR_PLUGINS, SettingAction::Plugins);
+@@ -451,6 +453,15 @@ void SettingsActivity::toggleSelectedSetting() {
+         startActivityForResult(std::move(activity), resultHandler);
+         break;
+       }
++      case SettingAction::KindleRemote: {
++        auto activity = makeUniqueNoThrow<KindleRemoteActivity>(renderer, mappedInput);
++        if (!activity) {
++          LOG_ERR("SETTINGS", "OOM: KindleRemoteActivity");
++          return;
++        }
++        startActivityForResult(std::move(activity), resultHandler);
++        break;
++      }
+       case SettingAction::ClearCache:
+         startActivityForResult(std::make_unique<ClearCacheActivity>(renderer, mappedInput), resultHandler);
+         break;
+diff --git a/src/activities/settings/SettingsActivity.h b/src/activities/settings/SettingsActivity.h
+index 107b886..6225e1a 100644
+--- a/src/activities/settings/SettingsActivity.h
++++ b/src/activities/settings/SettingsActivity.h
+@@ -23,6 +23,7 @@ enum class SettingAction {
+   OPDSBrowser,
+   Network,
+   Bluetooth,
++  KindleRemote,
+   ClearCache,
+   RefreshLibrary,
+   CheckForUpdates,
