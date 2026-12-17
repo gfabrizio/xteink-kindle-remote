@@ -45,9 +45,9 @@ To go back to plain CrossPoint, install an official CrossPoint `.bin` the same w
 Amazon sells a dedicated Bluetooth page turner for that, the **Kindle Click**. **If you already own an Xteink, you
 don't need to buy one:** this firmware turns the Xteink into that remote.
 
-- 💸 **Save money**: no extra gadget to buy, charge or lose.
-- 🤝 **Your Xteink becomes your Kindle's partner**: read on the Xteink when you're out, use it as the Kindle's remote at home.
-- 📚 **Still a full e-reader**: this is CrossPoint with one extra screen. Your books, settings and the rest of CrossPoint stay
+- **Save money**: no extra gadget to buy, charge or lose.
+- **Your Xteink becomes your Kindle's partner**: read on the Xteink when you're out, use it as the Kindle's remote at home.
+- **Still a full e-reader**: this is CrossPoint with one extra screen. Your books, settings and the rest of CrossPoint stay
   as they are.
 
 ## No jailbreak, nothing to install on the Kindle
