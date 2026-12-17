@@ -31,6 +31,9 @@ jobs:
         env:
           PIN_PENV_CORE: '1'
 
+      - name: Stable file name for the README download link
+        run: cp dist/xteink-kindle-remote-*-crosspoint-*.bin dist/xteink-kindle-remote.bin
+
       - name: Source bundle for other CrossPoint forks
         run: |
           name="xteink-kindle-remote-$(cat VERSION)-source"

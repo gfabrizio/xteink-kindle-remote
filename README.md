@@ -10,6 +10,29 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Buy Me a Coffee](https://img.shields.io/badge/Buy_me_a_coffee-FFDD00?logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/gfabrizio)
 
+## Download and install
+
+**[⬇️ Download the firmware (xteink-kindle-remote.bin)](https://github.com/gfabrizio/xteink-kindle-remote/releases/latest/download/xteink-kindle-remote.bin)**
+
+**Xteink already runs CrossPoint** (easiest, no computer cable needed):
+
+1. Download the file above.
+2. Copy it to the Xteink's SD card (any folder).
+3. On the Xteink: **Settings → System → SD Card Firmware Update**, pick the file.
+4. Wait for it to restart. Your books and settings are kept.
+
+**Xteink still on the stock firmware:**
+
+1. Download the file above.
+2. On a computer, open <https://crosspointreader.com/#flash-tools> in Chrome or Edge.
+3. Connect the Xteink with a USB-C cable, choose your device, click **Custom .bin** and select the file.
+
+> [!WARNING]
+> Some Xteink units from third-party stores have USB flashing locked. Read CrossPoint's
+> [note on USB-locked devices](https://github.com/crosspoint-reader/crosspoint-reader#usb-locked-devices-xteink-unlocker) **before** you flash.
+
+To go back to plain CrossPoint, install an official CrossPoint `.bin` the same way.
+
 ```
  ┌───────────┐   Bluetooth    ┌──────────────────────┐
  │  Xteink   │ ─────────────▶ │        Kindle        │
@@ -41,34 +64,27 @@ don't need to buy one:** this firmware turns the Xteink into that remote.
 | | |
 |---|---|
 | **Xteink** | Xteink X4 (tested). The X3 runs the same firmware build but has not been tested yet. |
-| **Kindle** | A Kindle with Bluetooth and Kindle software **5.20.1 or newer**, which pairs with Bluetooth page turners (tested on a Kindle Colorsoft). |
-| **Firmware** | This project's `.bin` file from [Releases](https://github.com/gfabrizio/xteink-kindle-remote/releases/latest). It is CrossPoint 2.1.0 + Kindle Remote. |
+| **Kindle** | A Kindle that supports the Kindle Click, up to date. See [Compatible Kindles](#compatible-kindles). |
+| **Firmware** | [`xteink-kindle-remote.bin`](https://github.com/gfabrizio/xteink-kindle-remote/releases/latest/download/xteink-kindle-remote.bin): CrossPoint 2.1.0 + Kindle Remote. |
 
-## Install
+## Compatible Kindles
 
-### Already running CrossPoint? (easiest)
+The Kindles that support Amazon's Kindle Click
+([list](https://blog.the-ebook-reader.com/2026/10/27/how-to-setup-kindle-click-plus-kindle-compatibility-list/)):
 
-1. Download `xteink-kindle-remote-<version>-crosspoint-2.1.0.bin` from the
-   [latest release](https://github.com/gfabrizio/xteink-kindle-remote/releases/latest).
-2. Copy it to the Xteink's SD card (any folder).
-3. On the Xteink: **Settings → System → SD Card Firmware Update** and pick the file.
-4. Wait for the restart. That's it: your books and settings are kept.
+- Kindle 2024 and 2026
+- Kindle Paperwhite 2024 and 2026
+- Kindle Colorsoft 2024 and 2026 (tested on a Colorsoft)
+- Kindle Scribe 2024 Release, Scribe (without Front Light), Scribe 3rd Generation, Scribe Colorsoft
+- Reported working, not on Amazon's list: Kindle Scribe 2022
 
-### Coming from the stock Xteink firmware?
+Older Kindles (e.g. Kindle 2022, Paperwhite 11th generation) don't support page-turner remotes.
 
-Use CrossPoint's web installer, which runs in Chrome or Edge on a computer:
+### Enable it on the Kindle
 
-1. Download the `.bin` file from the [latest release](https://github.com/gfabrizio/xteink-kindle-remote/releases/latest).
-2. Connect the Xteink with a USB-C cable and open <https://crosspointreader.com/#flash-tools>.
-3. Choose your device, click **Custom .bin**, and upload the file.
-
-> [!WARNING]
-> Some Xteink units sold by third-party stores have USB flashing locked at the factory. Read CrossPoint's
-> [note on USB-locked devices](https://github.com/crosspoint-reader/crosspoint-reader#usb-locked-devices-xteink-unlocker) **before** you flash.
-
-### Going back to plain CrossPoint
-
-Install an official CrossPoint `.bin` the same way. Nothing else to undo.
+1. Update the Kindle: **Settings → Device Options → Advanced Options → Update Your Kindle** (if offered).
+2. Turn on Bluetooth: **Settings → Wireless → Bluetooth**.
+3. Pair as described below. Page-turn button options appear under **Settings → Accessories** once paired.
 
 ## Pair it with your Kindle (once)
 
@@ -104,7 +120,7 @@ Good to know:
 <details>
 <summary><b>The Kindle doesn't list "Xteink Remote"</b></summary>
 
-- Check the Kindle's software under **Settings → Device Options → Device Info**. You need 5.20.1 or newer.
+- Check that your Kindle is on the [compatible list](#compatible-kindles) and up to date.
 - Make sure the **Kindle Remote** screen is open on the Xteink. It is only visible while that screen is open.
 - Turn the Kindle's Bluetooth off and on again, then search again.
 </details>
