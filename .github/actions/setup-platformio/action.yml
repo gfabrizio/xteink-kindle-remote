@@ -4,6 +4,13 @@ description: The PlatformIO setup CrossPoint's own release workflow uses, with c
 runs:
   using: composite
   steps:
+    # The ESP32 core rebuild needs several GB; the hosted runner sometimes runs out.
+    - name: Free disk space
+      shell: bash
+      run: |
+        sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+        df -h /
+
     - uses: actions/setup-python@v5
       with:
         python-version: '3.13'
