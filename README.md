@@ -10,9 +10,6 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Buy Me a Coffee](https://img.shields.io/badge/Buy_me_a_coffee-FFDD00?logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/gfabrizio)
 
-Your Xteink fits in a pocket and has real buttons. Your Kindle has the big, beautiful screen. This project puts them
-together: the Xteink's page buttons turn the pages on your Kindle, over Bluetooth.
-
 ```
  ┌───────────┐   Bluetooth    ┌──────────────────────┐
  │  Xteink   │ ─────────────▶ │        Kindle        │
@@ -21,12 +18,7 @@ together: the Xteink's page buttons turn the pages on your Kindle, over Bluetoot
    in your hand                 on the stand / pillow
 ```
 
-## Why this exists
-
-At home you often want the **bigger screen**: comics and manga on a Kindle Colorsoft, magazines, PDFs, cookbooks
-on the kitchen counter, a book on a stand while you eat or exercise, or in bed with the Kindle propped on a pillow.
-Reaching over to tap the screen every page gets old fast.
-
+## Why
 Amazon sells a dedicated Bluetooth page turner for that, the **Kindle Click**. **If you already own an Xteink, you
 don't need to buy one:** this firmware turns the Xteink into that remote.
 
