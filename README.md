@@ -4,7 +4,6 @@
 
 [![CI](https://github.com/gfabrizio/xteink-kindle-remote/actions/workflows/ci.yml/badge.svg)](https://github.com/gfabrizio/xteink-kindle-remote/actions/workflows/ci.yml)
 [![Latest release](https://img.shields.io/github/v/release/gfabrizio/xteink-kindle-remote?label=firmware)](https://github.com/gfabrizio/xteink-kindle-remote/releases/latest)
-[![Downloads](https://img.shields.io/github/downloads/gfabrizio/xteink-kindle-remote/total)](https://github.com/gfabrizio/xteink-kindle-remote/releases)
 [![Built on CrossPoint 2.1.0](https://img.shields.io/badge/CrossPoint-2.1.0-1a1a1a)](https://github.com/crosspoint-reader/crosspoint-reader)
 [![Kindle jailbreak: not needed](https://img.shields.io/badge/Kindle_jailbreak-not_needed-brightgreen)](#no-jailbreak-nothing-to-install-on-the-kindle)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
